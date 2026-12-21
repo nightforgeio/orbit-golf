@@ -1,6 +1,8 @@
-// Banner ads only. AdSense publisher wired; a banner needs a slot ID from the AdSense dashboard.
+// Banner ads only, tuned so an ad never covers the game.
+// Rules: menu screens only (never while playing), one slim bottom bar that
+// reserves its own space, and nothing rendered until a slot ID exists.
 // ads.txt lives at the site root repo (nightforgeio.github.io).
-import { createElement, useEffect } from "react";
+import { createElement, useEffect, useRef } from "react";
 
 export const AD_CONFIG = {
   enabled: true,
@@ -22,24 +24,28 @@ function loadAds() {
   document.head.appendChild(s);
 }
 
-function pushAd() {
+function pushAd(el: HTMLElement | null) {
   if (!adsConfigured()) return;
+  // Re-mounting a screen must not push twice into the same <ins>.
+  if (el && el.hasAttribute("data-adsbygoogle-status")) return;
   try {
     const w = window as unknown as { adsbygoogle?: unknown[] };
     (w.adsbygoogle = w.adsbygoogle || []).push({});
   } catch {
-    /* ad blocked (adblock/offline) - game must keep working */
+    /* ad blocked (adblock/offline) - the game must keep working */
   }
 }
 
-// Loads AdSense on mount. Banner renders only once a slot ID exists.
+// Loads AdSense on mount and marks the document so CSS can reserve space.
+// Renders nothing until a slot ID exists, so the game is unchanged today.
 export function AdBanner() {
+  const ins = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!AD_CONFIG.enabled) return;
     loadAds();
     if (!adsConfigured()) return;
     document.documentElement.classList.add("has-ads");
-    pushAd();
+    pushAd(ins.current);
     return () => document.documentElement.classList.remove("has-ads");
   }, []);
   if (!adsConfigured()) return null;
@@ -47,11 +53,12 @@ export function AdBanner() {
     "aside",
     { className: "ad-slot", "aria-label": "Advertisement" },
     createElement("ins", {
+      ref: ins,
       className: "adsbygoogle",
       "data-ad-client": AD_CONFIG.client,
       "data-ad-slot": AD_CONFIG.slot,
-      "data-ad-format": "auto",
-      "data-full-width-responsive": "true",
+      "data-ad-format": "horizontal",
+      "data-full-width-responsive": "false",
     }),
   );
 }

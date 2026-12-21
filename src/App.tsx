@@ -337,7 +337,7 @@ export default function App() {
       }}
     >
       <canvas ref={canvas} aria-label="Orbit Golf playfield" />
-      {(home || screen === "play") && <AdBanner />}
+      {menu && <AdBanner />}
       {home && (
         <>
           <header>

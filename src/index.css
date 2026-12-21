@@ -506,7 +506,8 @@ small,
     transition: none !important;
   }
 }
-/* Banner ad slot. No .ad-slot element until a slot ID exists, so nothing shifts today. */
+/* Banner ad slot: slim, bottom-docked, and it reserves its own space so it
+   never covers the title, menus, HUD or playfield. Nothing renders without a slot ID. */
 .ad-slot {
   position: fixed;
   left: 0;
@@ -515,8 +516,9 @@ small,
   z-index: 20;
   display: grid;
   place-items: center;
-  min-height: var(--ad-h, 64px);
-  padding: 6px 0;
+  height: var(--ad-h, 50px);
+  padding: 0 4px;
+  overflow: hidden;
   background: #05071a;
   border-top: 1px solid #ffffff14;
 }
@@ -524,13 +526,17 @@ small,
   display: block;
   width: 100%;
   max-width: 970px;
-  min-height: 50px;
+  height: 100%;
 }
 html.has-ads {
-  --ad-h: 64px;
+  --ad-h: 50px;
 }
-html.has-ads .hint {
-  bottom: calc(20px + var(--ad-h));
+/* Menus keep clear of the banner instead of sliding under it. */
+html.has-ads section {
+  padding-bottom: var(--ad-h);
+}
+html.has-ads footer {
+  bottom: calc(5% + var(--ad-h));
 }
 @media (min-width: 900px) {
   html.has-ads {
