@@ -1,0 +1,539 @@
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/manrope";
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: #07091e;
+  color: #f8faff;
+  font-family: "Manrope Variable", sans-serif;
+  font-weight: 700;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+main,
+canvas,
+section {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+canvas {
+  touch-action: none;
+  transition: opacity 0.2s;
+}
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(165deg, #202343e8, #10132fe8);
+  border: 1px solid #a6afff4d;
+  border-radius: 16px;
+  color: inherit;
+  min-width: 46px;
+  min-height: 46px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow:
+    0 4px 12px #05082033,
+    inset 0 1px #ffffff0a;
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    filter: brightness(1.23);
+    border-color: #ffffff88;
+  }
+}
+header,
+.hud,
+footer,
+.row,
+.brand,
+.stats,
+.stars,
+.hint {
+  display: flex;
+  align-items: center;
+}
+header,
+.hud {
+  position: absolute;
+  top: clamp(18px, 4vh, 46px);
+  left: 4%;
+  right: 4%;
+  justify-content: space-between;
+}
+.brand {
+  font: 800 15px "Sora Variable";
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  gap: 11px;
+}
+.brand svg,
+.actions .row svg {
+  color: #74fbd9;
+}
+header button,
+.hud button {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  background: #111633a8;
+}
+.row {
+  gap: 13px;
+}
+.title {
+  position: absolute;
+  top: 49.4%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  --unit: min(10.95vw, 16.7vh);
+  animation: appear 0.35s;
+}
+h1 {
+  font: 800 var(--unit)/0.88 "Sora Variable";
+  margin: 0 0 calc(var(--unit) * 0.39);
+  letter-spacing: -0.052em;
+  transform: skew(-10deg);
+  padding-right: 0.065em;
+  color: #fff;
+  text-shadow:
+    0 0.022em #d6e0ff,
+    0 0.052em #888fd2,
+    0 0.078em #483f95,
+    0 0.1em 0.13em #090623aa,
+    0 0 0.42em #7673ff66;
+}
+h1 span {
+  letter-spacing: -0.032em;
+  color: #67ffda;
+  text-shadow:
+    0 0.025em #36dfbd,
+    0 0.053em #16a99f,
+    0 0.079em #186080,
+    0 0.13em 0.13em #090623aa,
+    0 0 0.33em #24ffd940;
+}
+.actions {
+  width: clamp(360px, min(33vw, 50vh), 510px);
+  margin: auto;
+}
+.primary,
+.tabs [aria-pressed="true"] {
+  background: linear-gradient(#80ffdc, #42efca);
+  border-color: #a5ffeb;
+  color: #081b2a;
+  font: 800 17px "Sora Variable";
+  box-shadow:
+    0 4px #199f98,
+    0 7px 28px #19ffcb26;
+}
+.launch {
+  width: 100%;
+  min-height: clamp(60px, 8.6vh, 86px);
+  border-radius: 22px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: clamp(23px, 3.2vh, 33px);
+  gap: 15px;
+  margin-bottom: 22px;
+}
+.launch svg {
+  width: 1.02em;
+  height: 1.02em;
+}
+.actions .row button {
+  flex: 1;
+  min-height: clamp(54px, 6.9vh, 70px);
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+footer {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  gap: 14px;
+  letter-spacing: 2.5px;
+  font: 700 11px "Sora Variable";
+  color: #c2c9ea;
+}
+footer i {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9cace087);
+}
+footer i:last-child {
+  transform: rotate(180deg);
+}
+footer b {
+  width: 5px;
+  height: 5px;
+  background: #67ffda;
+  border-radius: 50%;
+}
+section {
+  display: grid;
+  place-items: center;
+  background: #04071ac4;
+  backdrop-filter: blur(10px);
+  animation: appear 0.2s;
+}
+article {
+  width: min(92%, 425px);
+  position: relative;
+  border: 1px solid #535483;
+  padding: 40px 30px;
+  border-radius: 30px;
+  background: linear-gradient(155deg, #202345, #0b0e27);
+  box-shadow: 0 20px 80px #03051e77;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 16px;
+}
+article button {
+  min-height: 52px;
+}
+h2 {
+  font: 800 clamp(24px, 6vw, 32px) "Sora Variable";
+  margin: 0 0 10px;
+  letter-spacing: -1px;
+}
+p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  color: #dee3ff;
+}
+.copy {
+  user-select: text;
+}
+.back {
+  position: absolute;
+  left: 14px;
+  top: 32px;
+  min-height: 46px;
+}
+.wide {
+  width: min(94%, 500px);
+}
+.tabs,
+.grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid button {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 22px;
+  height: clamp(64px, 10vh, 90px);
+}
+.grid svg {
+  height: 16px;
+  width: 16px;
+}
+.stars {
+  gap: 3px;
+  color: #666a88;
+  justify-content: center;
+}
+.stars span {
+  display: flex;
+}
+.lit {
+  color: #ffcf68;
+}
+.big svg {
+  width: 48px;
+  height: 48px;
+}
+.big .stars {
+  gap: 10px;
+}
+small,
+.stats,
+.hint {
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #80ffda;
+  font-weight: 800;
+}
+.hud {
+  top: 18px;
+  pointer-events: none;
+}
+.hud button {
+  pointer-events: auto;
+}
+.hud strong {
+  display: block;
+  font: 700 21px "Sora Variable";
+}
+.stats {
+  gap: 20px;
+  color: #d8ddff;
+}
+.stats b {
+  color: white;
+  font-size: 18px;
+}
+.hint {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #080b21;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-aspect-ratio: 97/100) {
+  .title {
+    --unit: min(19.2vw, 12vh);
+    top: 52%;
+  }
+  .actions {
+    width: min(84vw, 405px);
+  }
+  .launch {
+    margin-bottom: 18px;
+  }
+  .actions .row {
+    gap: 9px;
+  }
+  .actions .row button {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 12px;
+    gap: 6px;
+    letter-spacing: 1.7px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  header {
+    top: 22px;
+  }
+  header button {
+    width: 46px;
+    height: 46px;
+  }
+  footer {
+    bottom: 6%;
+    font-size: 10px;
+    gap: 9px;
+  }
+  footer i {
+    width: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .stats {
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .hud strong {
+    font-size: 16px;
+  }
+  .stats b {
+    font-size: 14px;
+  }
+  .stars svg {
+    width: 16px;
+  }
+  .hint {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+  }
+  .hud {
+    top: 10px;
+  }
+  .hud small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .stats {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    right: 0;
+    justify-content: space-between;
+  }
+  .hint {
+    bottom: 10px;
+  }
+  article {
+    padding: 32px 18px;
+    gap: 12px;
+  }
+  .back {
+    top: 24px;
+  }
+  .actions .row svg {
+    width: 18px;
+  }
+}
+@media (max-height: 650px) {
+  article {
+    gap: 9px;
+    padding: 20px;
+  }
+  .back {
+    top: 12px;
+  }
+  article button {
+    min-height: 44px;
+  }
+  h2 {
+    margin: 0;
+  }
+  p {
+    font-size: 14px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .title {
+    --unit: 16vh;
+  }
+  .actions {
+    width: 315px;
+  }
+  .launch {
+    min-height: 46px;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .actions .row button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .actions .row svg {
+    width: 17px;
+  }
+  footer {
+    display: none;
+  }
+  header {
+    top: 10px;
+  }
+  .brand {
+    font-size: 11px;
+  }
+  .hud {
+    top: 4px;
+  }
+  .hint {
+    bottom: 6px;
+  }
+  .wide {
+    padding: 10px 18px;
+    gap: 5px;
+  }
+  .wide h2 {
+    font-size: 22px;
+  }
+  .grid {
+    gap: 5px;
+  }
+  .grid button {
+    height: max(44px, 15vh);
+    font-size: 16px;
+    gap: 0;
+  }
+  .back {
+    top: 5px;
+  }
+  .tabs {
+    margin: 0 52px;
+  }
+  article:not(.wide) {
+    width: min(70%, 530px);
+    gap: 6px;
+    padding: 12px;
+  }
+  article p {
+    font-size: 13px;
+  }
+  .big svg {
+    height: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Banner ad slot. No .ad-slot element until a slot ID exists, so nothing shifts today. */
+.ad-slot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  min-height: var(--ad-h, 64px);
+  padding: 6px 0;
+  background: #05071a;
+  border-top: 1px solid #ffffff14;
+}
+.ad-slot .adsbygoogle {
+  display: block;
+  width: 100%;
+  max-width: 970px;
+  min-height: 50px;
+}
+html.has-ads {
+  --ad-h: 64px;
+}
+html.has-ads .hint {
+  bottom: calc(20px + var(--ad-h));
+}
+@media (min-width: 900px) {
+  html.has-ads {
+    --ad-h: 90px;
+  }
+}
